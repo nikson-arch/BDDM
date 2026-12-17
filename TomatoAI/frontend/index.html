@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tomato Disease Detection | AI Agriculture</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon">🌱</div>
+            <span>Tomato<span class="green">AI</span></span>
+        </div>
+
+        <div class="nav-label">
+            AI POWERED AGRICULTURE
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="badge">
+                <span class="status-dot"></span>
+                EFFICIENTNETB0 TECHNOLOGY
+            </div>
+
+            <h1>
+                Deteksi Penyakit<br>
+                <span>Daun Tomat</span>
+            </h1>
+
+            <p>
+                Identifikasi penyakit tanaman tomat melalui teknologi
+                Artificial Intelligence dan Deep Learning.
+                Unggah gambar daun tomat untuk mendapatkan hasil analisis.
+            </p>
+
+        </section>
+
+
+        <!-- MAIN CARD -->
+        <section class="main-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Analisis Gambar</h2>
+                    <p>Unggah foto daun tomat untuk memulai deteksi.</p>
+                </div>
+
+                <div class="ai-badge">
+                    AI DETECTION
+                </div>
+
+            </div>
+
+
+            <!-- UPLOAD AREA -->
+            <div class="upload-area" id="uploadArea">
+
+                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+                <!-- UPLOAD PLACEHOLDER -->
+                <div id="uploadPlaceholder">
+
+                    <div class="upload-icon">📷</div>
+
+                    <h3>Unggah Gambar Daun Tomat</h3>
+
+                    <p>
+                        Seret gambar ke sini atau klik tombol di bawah.
+                    </p>
+
+                    <button type="button" class="upload-button" id="chooseButton">
+                        Pilih Gambar
+                    </button>
+
+                    <small>
+                        Format JPG, JPEG, PNG, atau WEBP
+                    </small>
+
+                </div>
+
+
+                <!-- IMAGE PREVIEW -->
+                <div id="previewContainer" class="preview-container hidden">
+
+                    <img id="imagePreview" alt="Preview daun tomat">
+
+                    <div class="preview-info">
+
+                        <span id="fileName"></span>
+
+                        <button type="button" id="removeButton" class="remove-button">
+                            Hapus gambar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PREDICTION BUTTON -->
+            <button type="button" id="predictButton" class="predict-button" disabled>
+                <span id="buttonText">
+                    🔍 Mulai Deteksi Penyakit
+                </span>
+            </button>
+
+
+            <!-- LOADING -->
+            <div id="loading" class="loading hidden">
+
+                <div class="spinner"></div>
+
+                <p>AI sedang menganalisis gambar...</p>
+
+                <small>
+                    Mohon tunggu beberapa saat.
+                </small>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+            <div id="errorMessage" class="error-message hidden"></div>
+
+
+            <!-- RESULT SECTION -->
+            <section id="resultSection" class="result-section hidden">
+
+                <!-- RESULT HEADER -->
+                <div class="result-header">
+
+                    <div>
+                        <span class="result-label">
+                            HASIL ANALISIS AI
+                        </span>
+
+                        <h2>Hasil Deteksi</h2>
+                    </div>
+
+                    <span class="success-badge">
+                        ✓ Berhasil
+                    </span>
+
+                </div>
+
+
+                <!-- RESULT CONTENT -->
+                <div class="result-content">
+
+                    <div class="result-icon" id="resultIcon">
+                        🍃
+                    </div>
+
+                    <div class="result-details">
+
+                        <p class="result-caption">
+                            PREDIKSI PENYAKIT
+                        </p>
+
+                        <h3 id="predictionName">
+                            -
+                        </h3>
+
+                        <p class="confidence-text">
+                            Tingkat keyakinan model:
+
+                            <strong id="confidenceValue">
+                                0%
+                            </strong>
+                        </p>
+
+                        <div class="progress-bar">
+
+                            <div id="confidenceBar" class="progress-fill"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RESULT DESCRIPTION -->
+                <div id="resultDescription" class="result-description"></div>
+
+
+                <!-- PROBABILITY SECTION -->
+                <div class="probability-section">
+
+                    <div class="probability-heading">
+
+                        <div>
+
+                            <h3>Distribusi Probabilitas</h3>
+
+                            <p>
+                                Perbandingan hasil prediksi untuk 11 kelas.
+                            </p>
+
+                        </div>
+
+                        <span class="probability-badge">
+                            11 KELAS
+                        </span>
+
+                    </div>
+
+
+                    <!-- PROBABILITY CHART -->
+                    <div id="probabilityChart" class="probability-chart"></div>
+
+
+                    <!-- PROBABILITY NOTE -->
+                    <p class="probability-note">
+
+                        Nilai persentase menunjukkan probabilitas
+                        keluaran model, bukan jaminan bahwa diagnosis
+                        pasti benar.
+
+                    </p>
+
+                </div>
+
+
+                <!-- RESET BUTTON -->
+                <button type="button" id="resetButton" class="reset-button">
+                    ↻ Analisis Gambar Lain
+                </button>
+
+            </section>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>
+                © 2026 TomatoAI - Tomato Disease Detection
+            </p>
+
+            <p>
+                Powered by EfficientNetB0 Deep Learning
+            </p>
+
+        </footer>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="./script.js"></script>
+
+</body>
+
+</html>

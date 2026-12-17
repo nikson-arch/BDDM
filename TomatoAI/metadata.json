@@ -1,0 +1,20 @@
+{
+    "project": "Tomato Leaf Disease Classification",
+    "architecture": "EfficientNetB0",
+    "method": "Transfer Learning",
+    "scenario": "Skenario 3",
+    "data_split": {
+        "training": "75%",
+        "validation": "15%",
+        "testing": "10%"
+    },
+    "total_dataset": 31449,
+    "number_of_classes": 11,
+    "image_size": [
+        224,
+        224
+    ],
+    "test_accuracy": 0.968,
+    "test_loss": 0.1107,
+    "framework": "TensorFlow/Keras"
+}
